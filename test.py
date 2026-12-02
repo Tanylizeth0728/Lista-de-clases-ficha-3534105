@@ -1,340 +1,123 @@
-# ============================================================
-# SISTEMA DE EJECUCION DE EJERCICIOS
-# FICHA SENA: 3534105
-# ============================================================
+import os
+import runpy
 
 
-# ============================================================
-# FUNCIONES DE LOS EJERCICIOS
-# ============================================================
+RUTA_BASE = os.path.dirname(os.path.abspath(__file__))
 
-def ejercicio_1():
 
-    class CalculadoraBasica:
+def obtener_carpetas():
 
-        def __init__(self, numero1, numero2):
-            self.num1 = numero1
-            self.num2 = numero2
+    carpetas = sorted([
+        carpeta
+        for carpeta in os.listdir(RUTA_BASE)
+        if os.path.isdir(os.path.join(RUTA_BASE, carpeta))
+    ])
 
-        def sumar(self):
-            resultado = self.num1 + self.num2
-            return resultado
+    return carpetas
 
-        def restar(self):
-            resultado = self.num1 - self.num2
-            return resultado
 
-    numero1 = float(input("Ingresa el primer número: "))
-    numero2 = float(input("Ingresa el segundo número: "))
+def obtener_archivos(carpeta):
 
-    calculadora = CalculadoraBasica(numero1, numero2)
+    ruta_carpeta = os.path.join(RUTA_BASE, carpeta)
 
-    print("La suma es:", calculadora.sumar())
-    print("La resta es:", calculadora.restar())
+    archivos = sorted([
+        archivo
+        for archivo in os.listdir(ruta_carpeta)
+        if archivo.endswith(".py")
+    ])
 
-    # Aqui va el codigo del ejercicio 1
+    return archivos
 
 
-def ejercicio_2():
+def ejecutar_archivo(carpeta, archivo):
 
-    def calcular_area(lado: float):
-        area = lado**2
-        return area
+    ruta_archivo = os.path.join(RUTA_BASE, carpeta, archivo)
 
-    def calcular_perimetro(lado: float):
-        perimetro = lado*4
-        return perimetro
+    try:
+        print(f"\nEjecutando: {archivo}\n")
 
-    lado = 5
-    area = calcular_area(lado)
-    perimetro = calcular_perimetro(lado)
-    print(area)
-    print(perimetro)
+        runpy.run_path(ruta_archivo, run_name="__main__")
 
-    # Aqui va el codigo del ejercicio 2
+    except Exception as error:
+        print(f"\nError al ejecutar el archivo: {error}")
 
 
-def ejercicio_3():
+def menu_archivos(carpeta):
 
-    print("\nEjecutando ejercicio 3...\n")
+    archivos = obtener_archivos(carpeta)
 
-    # Aqui va el codigo del ejercicio 3
+    if not archivos:
+        print("\nEsta carpeta no contiene archivos Python.")
+        return
 
+    while True:
 
-def ejercicio_4():
 
-    print("\nEjecutando ejercicio 4...\n")
-
-    # Aqui va el codigo del ejercicio 4
-
-
-def ejercicio_5():
-
-    print("\nEjecutando ejercicio 5...\n")
-
-    # Aqui va el codigo del ejercicio 5
-
-
-def ejercicio_6():
-
-    print("\nEjecutando ejercicio 6...\n")
-
-    # Aqui va el codigo del ejercicio 6
-
-
-def ejercicio_7():
-
-    print("\nEjecutando ejercicio 7...\n")
-
-    # Aqui va el codigo del ejercicio 7
-
-
-def ejercicio_8():
-
-    print("\nEjecutando ejercicio 8...\n")
-
-    # Aqui va el codigo del ejercicio 8
-
-
-def ejercicio_9():
-
-    print("\nEjecutando ejercicio 9...\n")
-
-    # Aqui va el codigo del ejercicio 9
-
-
-def ejercicio_10():
-
-    print("\nEjecutando ejercicio 10...\n")
-
-    # Aqui va el codigo del ejercicio 10
-
-
-def ejercicio_11():
-
-    print("\nEjecutando ejercicio 11...\n")
-
-    # Aqui va el codigo del ejercicio 11
-
-
-def ejercicio_12():
-
-    print("\nEjecutando ejercicio 12...\n")
-
-    # Aqui va el codigo del ejercicio 12
-
-
-def ejercicio_13():
-
-    print("\nEjecutando ejercicio 13...\n")
-
-    # Aqui va el codigo del ejercicio 13
-
-
-def ejercicio_14():
-
-    print("\nEjecutando ejercicio 14...\n")
-
-    # Aqui va el codigo del ejercicio 14
-
-
-def ejercicio_15():
-
-    print("\nEjecutando ejercicio 15...\n")
-
-    # Aqui va el codigo del ejercicio 15
-
-
-def ejercicio_16():
-
-    lista_numeros = []
-    lista_numeros_sin_duplicados = []
-
-
-    def ingresar_numeros():
-
-        cantidad = int(input("¿Cuántos números desea ingresar a la lista?: "))
-
-        for indice in range(cantidad):
-
-            numero = input(f"Ingrese el número {indice + 1}: ")
-
-            lista_numeros.append(numero)
-
-
-    def eliminar_duplicados(lista):
-
-        for indice in range(len(lista)):
-
-            numero_actual = lista[indice]
-
-            if numero_actual not in lista_numeros_sin_duplicados:
-                lista_numeros_sin_duplicados.append(numero_actual)
-
-
-    def mostrar_resultados():
-
+        print("\n" + "=" * 50)
+        print(f"          ARCHIVOS DE: {carpeta}")
+        print("=" * 50)
         print("\n")
-        print("Lista con duplicados:", lista_numeros)
-        print("Lista sin duplicados:", lista_numeros_sin_duplicados)
 
+        for indice, archivo in enumerate(archivos, start=1):
+            print(f"{indice}. {archivo}")
 
-    def ejecutar():
+        print("-" * 50)
+        print("0. Regresar")
+        print("=" * 50)
 
-        ingresar_numeros()
+        opcion = input("\nSeleccione un archivo: ").strip()
 
-        eliminar_duplicados(lista_numeros)
-
-        mostrar_resultados()
-
-
-    if __name__ == "__main__":
-
-        ejecutar()
-
-
-
-def ejercicio_17():
-
-    print("\nEjecutando ejercicio 17...\n")
-
-    # Aqui va el codigo del ejercicio 17
-
-
-# ============================================================
-# FUNCION: MOSTRAR MENU
-# ============================================================
-
-def mostrar_menu():
-
-    print("\n" + "=" * 55)
-    print("          EJECUTOR DE EJERCICIOS PYTHON")
-    print("                 FICHA 3534105")
-    print("=" * 55)
-
-    for numero in range(1, 18):
-
-        print(f"{numero:02d}. Ejecutar ejercicio {numero}")
-
-    print("-" * 55)
-    print("00. Salir")
-    print("=" * 55)
-
-
-# ============================================================
-# FUNCION: SOLICITAR OPCION
-# ============================================================
-
-def seleccionar_ejercicio():
-
-    while True:
-
-        try:
-
-            opcion = int(input("\nSeleccione el ejercicio que desea ejecutar: "))
-
-            if opcion == 0:
-
-                return opcion
-
-            elif 1 <= opcion <= 17:
-
-                return opcion
-
-            else:
-
-                print("\nError: Seleccione un ejercicio entre 1 y 17.")
-
-        except ValueError:
-
-            print("\nError: Debe ingresar un numero entero.")
-
-
-# ============================================================
-# FUNCION: EJECUTAR EJERCICIO SELECCIONADO
-# ============================================================
-
-def ejecutar_ejercicio(opcion):
-
-    if opcion == 1:
-        ejercicio_1()
-
-    elif opcion == 2:
-        ejercicio_2()
-
-    elif opcion == 3:
-        ejercicio_3()
-
-    elif opcion == 4:
-        ejercicio_4()
-
-    elif opcion == 5:
-        ejercicio_5()
-
-    elif opcion == 6:
-        ejercicio_6()
-
-    elif opcion == 7:
-        ejercicio_7()
-
-    elif opcion == 8:
-        ejercicio_8()
-
-    elif opcion == 9:
-        ejercicio_9()
-
-    elif opcion == 10:
-        ejercicio_10()
-
-    elif opcion == 11:
-        ejercicio_11()
-
-    elif opcion == 12:
-        ejercicio_12()
-
-    elif opcion == 13:
-        ejercicio_13()
-
-    elif opcion == 14:
-        ejercicio_14()
-
-    elif opcion == 15:
-        ejercicio_15()
-
-    elif opcion == 16:
-        ejercicio_16()
-
-    elif opcion == 17:
-        ejercicio_17()
-
-
-# ============================================================
-# FUNCION PRINCIPAL
-# ============================================================
-
-def main():
-
-    while True:
-
-        mostrar_menu()
-
-        opcion = seleccionar_ejercicio()
-
-        if opcion == 0:
-
-            print("\nFinalizando el programa...")
-
+        if opcion == "0":
             break
 
-        ejecutar_ejercicio(opcion)
+        if opcion.isdigit() and 1 <= int(opcion) <= len(archivos):
 
-        input("\nPresione ENTER para regresar al menu...")
+            archivo = archivos[int(opcion) - 1]
+
+            ejecutar_archivo(carpeta, archivo)
+
+            input("\nPresione ENTER para continuar...")
+
+        else:
+            print("\nOpción inválida. Intente nuevamente.")
 
 
-# ============================================================
-# PUNTO DE ENTRADA
-# ============================================================
+def menu_principal():
+
+    carpetas = obtener_carpetas()
+
+    while True:
+
+        print("\n" + "=" * 50)
+        print("               MENU PRINCIPAL")
+        print("=" * 50)
+        print("\n")
+
+        for indice, carpeta in enumerate(carpetas, start=1):
+            print(f"{indice}. {carpeta}")
+
+        print("\n")
+        print("0. Salir")
+        print("\n")
+        print("=" * 50)
+
+        opcion = input("\nSeleccione una carpeta: ").strip()
+
+        print("\n")
+
+        if opcion == "0":
+            print("\nFinalizando programa...")
+            break
+
+        if opcion.isdigit() and 1 <= int(opcion) <= len(carpetas):
+
+            carpeta = carpetas[int(opcion) - 1]
+
+            menu_archivos(carpeta)
+
+        else:
+            print("\nOpción inválida. Intente nuevamente.")
+
 
 if __name__ == "__main__":
-
-    main()
+    menu_principal()

@@ -9,7 +9,7 @@ lista_sin_duplicar = []
 
 for numero in lista_original:
     if numero != lista_sin_duplicar:
-    lista_sin_duplicar.append(numero)
+        lista_sin_duplicar.append(numero)
 
-print('lista original' , lista_ original)
+print('lista original' , lista_original)
 print('lista sin duplicar:' , lista_sin_duplicar)
