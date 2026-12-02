@@ -5,8 +5,8 @@ def calcular_perimetro(lado: float):
     perimetro = lado*4
     return perimetro
 
-lado = 5
+lado = float(input("ingrese el tamaño de los lados del cuadrado"))
 area = calcular_area(lado)
 perimetro = calcular_perimetro(lado)
-print(area)
-print(perimetro)
+print(f"el area es {area}")
+print(f"el preimetro es{perimetro}")
